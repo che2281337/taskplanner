@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Планировщик задач</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-zinc-50 text-zinc-900">
+    <div class="mx-auto max-w-3xl px-4 py-10">
+      <header class="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-semibold tracking-tight">Мои задачи</h1>
+          <p class="mt-1 text-sm text-zinc-600">Простой планировщик задач</p>
+        </div>
+        <div class="rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-zinc-200">
+          <div class="text-xs text-zinc-500">Статистика</div>
+          <div class="mt-1 flex gap-3 text-sm">
+            <span><span id="countAll">0</span> всего</span>
+            <span>•</span>
+            <span><span id="countActive">0</span> активных</span>
+            <span>•</span>
+            <span><span id="countDone">0</span> выполн.</span>
+          </div>
+        </div>
+      </header>
+      <main class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-zinc-200">
+        <section class="flex flex-col gap-3 sm:flex-row sm:items-end">
+          <div class="flex-1">
+            <label class="text-xs font-medium text-zinc-700">Название</label>
+            <input id="title" class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm" placeholder="Название задачи" />
+            <p id="titleError" class="mt-1 hidden text-xs text-red-600">Название не может быть пустым</p>
+          </div>
+          <div class="flex-1">
+            <label class="text-xs font-medium text-zinc-700">Описание</label>
+            <input id="description" class="mt-1 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm" placeholder="Описание задачи" />
+          </div>
+          <button id="addBtn" class="rounded-xl bg-zinc-900 px-4 py-2.5 text-sm text-white">Добавить</button>
+        </section>
+        <section class="mt-5 flex items-center justify-between">
+          <div class="inline-flex rounded-xl bg-zinc-100 p-1">
+            <button class="filterBtn bg-white px-3 py-1.5 rounded-lg" data-filter="all">Все</button>
+            <button class="filterBtn px-3 py-1.5 rounded-lg" data-filter="active">Активные</button>
+            <button class="filterBtn px-3 py-1.5 rounded-lg" data-filter="done">Выполненные</button>
+          </div>
+          <input id="search" class="w-64 rounded-xl border border-zinc-200 px-3 py-2 text-sm" placeholder="Поиск..." />
+        </section>
+        <section class="mt-5">
+          <div id="emptyState" class="hidden rounded-xl border border-dashed border-zinc-200 p-6 text-center">Нет задач</div>
+          <ul id="list" class="space-y-2"></ul>
+        </section>
+      </main>
+    </div>
+  <script src="app.js"></script>
+  </body>
+</html>
