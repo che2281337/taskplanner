@@ -1,0 +1,8 @@
+CREATE TABLE Tasks (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Title NVARCHAR(100) NOT NULL,
+    Description NVARCHAR(500),
+    CreatedDate DATETIME NOT NULL DEFAULT GETDATE(),
+    IsCompleted BIT NOT NULL DEFAULT 0,
+    CompletedDate DATETIME NULL
+);
